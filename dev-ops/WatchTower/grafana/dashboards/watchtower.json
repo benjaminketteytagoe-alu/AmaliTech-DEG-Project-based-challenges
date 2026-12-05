@@ -18,7 +18,7 @@
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
-  "id": 2,
+  "id": null,
   "links": [],
   "panels": [
     {
@@ -26,43 +26,11 @@
         "type": "prometheus",
         "uid": "prometheus"
       },
+      "description": "Share of /health probes that succeeded in the last 24 hours. 99% allows about 14 minutes of downtime a day.",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "barWidthFactor": 0.6,
-            "drawStyle": "line",
-            "fillOpacity": 0,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "auto",
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "percent"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
+            "mode": "thresholds"
           },
           "decimals": 2,
           "mappings": [],
@@ -70,14 +38,19 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "red"
               },
               {
-                "color": "red",
-                "value": 80
+                "color": "orange",
+                "value": 0.95
+              },
+              {
+                "color": "green",
+                "value": 0.99
               }
             ]
-          }
+          },
+          "unit": "percentunit"
         },
         "overrides": []
       },
@@ -89,17 +62,21 @@
       },
       "id": 6,
       "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
         },
-        "tooltip": {
-          "hideZeros": false,
-          "mode": "single",
-          "sort": "none"
-        }
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
       },
       "pluginVersion": "12.0.2",
       "targets": [
@@ -112,13 +89,14 @@
         }
       ],
       "title": "Uptime % 24h",
-      "type": "timeseries"
+      "type": "stat"
     },
     {
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
       },
+      "description": "Traffic split by HTTP status code; 4xx are client mistakes, 5xx are our failures.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -132,7 +110,7 @@
             "axisPlacement": "auto",
             "barAlignment": 0,
             "barWidthFactor": 0.6,
-            "drawStyle": "line",
+            "drawStyle": "points",
             "fillOpacity": 0,
             "gradientMode": "none",
             "hideFrom": {
@@ -170,7 +148,7 @@
               }
             ]
           },
-          "unit": "req/s"
+          "unit": "reqps"
         },
         "overrides": []
       },
@@ -183,7 +161,9 @@
       "id": 5,
       "options": {
         "legend": {
-          "calcs": [],
+          "calcs": [
+            "lastNotNull"
+          ],
           "displayMode": "list",
           "placement": "bottom",
           "showLegend": true
@@ -198,7 +178,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "sum by (service, status) (rate(http_requests_total{job=\"services\", route!~\"/metrics|/health\"}[$__rate_interval]))",
+          "expr": "sum by (status) (rate(http_requests_total{job=\"services\", route!~\"/metrics|/health\"}[1m]))",
           "legendFormat": "__auto",
           "range": true,
           "refId": "A"
@@ -212,6 +192,7 @@
         "type": "prometheus",
         "uid": "prometheus"
       },
+      "description": "Share of requests answered with a 5xx, per service, over 5 minutes. The dashed line is the 5% alert threshold.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -235,6 +216,13 @@
             },
             "insertNulls": false,
             "lineInterpolation": "linear",
+            "lineStyle": {
+              "dash": [
+                10,
+                10
+              ],
+              "fill": "dash"
+            },
             "lineWidth": 1,
             "pointSize": 5,
             "scaleDistribution": {
@@ -244,7 +232,7 @@
             "spanNulls": false,
             "stacking": {
               "group": "A",
-              "mode": "none"
+              "mode": "percent"
             },
             "thresholdsStyle": {
               "mode": "off"
@@ -253,6 +241,7 @@
           "mappings": [],
           "max": 1,
           "min": 0,
+          "noValue": "No 5xx errors",
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -264,7 +253,8 @@
                 "value": 0.05
               }
             ]
-          }
+          },
+          "unit": "percentunit"
         },
         "overrides": []
       },
@@ -277,7 +267,9 @@
       "id": 4,
       "options": {
         "legend": {
-          "calcs": [],
+          "calcs": [
+            "lastNotNull"
+          ],
           "displayMode": "list",
           "placement": "bottom",
           "showLegend": true
@@ -292,34 +284,10 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "sum by (service) (rate(http_requests_total{job=\"services\", route!~\"/metrics|/health\", status=~\"5..\"}[$__rate_interval]))",
+          "expr": "sum by (service) (rate(http_requests_total{job=\"services\", status=~\"5..\", route!~\"/metrics|/health\"}[5m]))\n/\nsum by (service) (rate(http_requests_total{job=\"services\", route!~\"/metrics|/health\"}[5m]))",
           "legendFormat": "__auto",
           "range": true,
           "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "editorMode": "code",
-          "expr": "sum by (service) (rate(http_requests_total{job=\"services\", route!~\"/metrics|/health\"}[$__rate_interval]))",
-          "hide": false,
-          "instant": false,
-          "legendFormat": "__auto",
-          "range": true,
-          "refId": "B"
-        },
-        {
-          "datasource": {
-            "name": "Expression",
-            "type": "__expr__",
-            "uid": "__expr__"
-          },
-          "expression": "$A / $B",
-          "hide": false,
-          "refId": "C",
-          "type": "math"
         }
       ],
       "title": "5xx Error Rate",
@@ -330,6 +298,7 @@
         "type": "prometheus",
         "uid": "prometheus"
       },
+      "description": "Requests per second each service handles, excluding Prometheus's own scrapes.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -381,7 +350,7 @@
               }
             ]
           },
-          "unit": "req/s"
+          "unit": "reqps"
         },
         "overrides": []
       },
@@ -409,7 +378,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "sum by (service) (rate(http_requests_total{job=\"services\", route!~\"/metrics|/health\"}[$__rate_interval]))",
+          "expr": "sum by (service) (rate(http_requests_total{job=\"services\", route!~\"/metrics|/health\"}[1m]))",
           "legendFormat": "__auto",
           "range": true,
           "refId": "A"
@@ -423,45 +392,29 @@
         "type": "prometheus",
         "uid": "prometheus"
       },
+      "description": "Whether Prometheus could read each service's /metrics endpoint on its last 15-second scrape.",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "palette-classic"
+            "mode": "thresholds"
           },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "barWidthFactor": 0.6,
-            "drawStyle": "line",
-            "fillOpacity": 0,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "auto",
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "color": "red",
+                  "index": 1,
+                  "text": "NOT SCRAPING"
+                },
+                "1": {
+                  "color": "green",
+                  "index": 0,
+                  "text": "SCRAPING"
+                }
+              },
+              "type": "value"
             }
-          },
-          "mappings": [],
+          ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -473,7 +426,8 @@
                 "value": 80
               }
             ]
-          }
+          },
+          "unit": "{{service}}"
         },
         "overrides": []
       },
@@ -485,17 +439,21 @@
       },
       "id": 2,
       "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
+        "colorMode": "background_solid",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
         },
-        "tooltip": {
-          "hideZeros": false,
-          "mode": "single",
-          "sort": "none"
-        }
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
       },
       "pluginVersion": "12.0.2",
       "targets": [
@@ -508,52 +466,36 @@
         }
       ],
       "title": "Scrape Status",
-      "type": "timeseries"
+      "type": "stat"
     },
     {
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
       },
+      "description": "Result of the blackbox/health check for each service: green UP means it returned 200 on the last probe.",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "palette-classic"
+            "mode": "thresholds"
           },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "barWidthFactor": 0.6,
-            "drawStyle": "line",
-            "fillOpacity": 0,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "auto",
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "color": "red",
+                  "index": 1,
+                  "text": "Down"
+                },
+                "1": {
+                  "color": "green",
+                  "index": 0,
+                  "text": "Up"
+                }
+              },
+              "type": "value"
             }
-          },
-          "mappings": [],
+          ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -565,7 +507,8 @@
                 "value": 80
               }
             ]
-          }
+          },
+          "unit": "{{service}}"
         },
         "overrides": []
       },
@@ -577,17 +520,21 @@
       },
       "id": 1,
       "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
+        "colorMode": "background_solid",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
         },
-        "tooltip": {
-          "hideZeros": false,
-          "mode": "single",
-          "sort": "none"
-        }
+        "showPercentChange": false,
+        "textMode": "value_and_name",
+        "wideLayout": true
       },
       "pluginVersion": "12.0.2",
       "targets": [
@@ -604,7 +551,7 @@
         }
       ],
       "title": "Health Probes",
-      "type": "timeseries"
+      "type": "stat"
     }
   ],
   "preload": false,
@@ -619,7 +566,8 @@
   },
   "timepicker": {},
   "timezone": "browser",
-  "title": "WatchTower",
-  "uid": "8b044158-b0f3-46e9-b883-a296c1c0f077",
-  "version": 1
+  "title": "WatchTower – Service Overview",
+  "uid": "watchtower-overview",
+  "version": 1,
+  "refresh": "15s"
 }

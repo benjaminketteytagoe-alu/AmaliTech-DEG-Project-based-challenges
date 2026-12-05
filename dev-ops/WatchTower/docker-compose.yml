@@ -114,6 +114,30 @@ services:
     logging: *default-logging
     restart: unless-stopped
 
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    container_name: alertmanager
+    command:
+      - --config.file=/etc/alertmanager/alertmanager.yml
+      - --storage.path=/alertmanager
+    volumes:
+      - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    ports:
+      - "${ALERTMANAGER_PORT}:9093"
+    depends_on:
+      - webhook-sink
+    networks: [watchtower]
+    restart: unless-stopped
+
+  webhook-sink:
+    image: mendhak/http-https-echo:43
+    container_name: webhook-sink
+    environment:
+      HTTP_PORT: 8080
+      LOG_WITHOUT_NEWLINE: "true"
+    networks: [watchtower]
+    restart: unless-stopped
+
 networks:
   watchtower:
     driver: bridge

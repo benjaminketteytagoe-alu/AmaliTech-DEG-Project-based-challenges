@@ -1,0 +1,24 @@
+notification-service  | {"level":"info","service":"notification-service","event":"notification_sent","recipient":"ops@reyla.test","message":"Out for delivery"}
+notification-service  | {"level":"info","service":"notification-service","event":"notification_sent","recipient":"ops@reyla.test","message":"Out for delivery"}
+notification-service  | {"level":"info","service":"notification-service","event":"notification_sent","recipient":"ops@reyla.test","message":"Out for delivery"}
+notification-service  | {"level":"info","service":"notification-service","event":"notification_sent","recipient":"ops@reyla.test","message":"Out for delivery"}
+notification-service  | {"level":"info","service":"notification-service","event":"notification_sent","recipient":"ops@reyla.test","message":"Out for delivery"}
+order-service         | {"level":"info","service":"order-service","msg":"Listening on port 3001"}
+notification-service  | {"level":"info","service":"notification-service","event":"notification_sent","recipient":"ops@reyla.test","message":"Out for delivery"}
+notification-service  | {"level":"info","service":"notification-service","event":"notification_sent","recipient":"ops@reyla.test","message":"Out for delivery"}
+notification-service  | {"level":"info","service":"notification-service","event":"notification_sent","recipient":"ops@reyla.test","message":"Out for delivery"}
+notification-service  | {"level":"info","service":"notification-service","event":"notification_sent","recipient":"ops@reyla.test","message":"Out for delivery"}
+notification-service  | {"level":"info","service":"notification-service","event":"notification_sent","recipient":"ops@reyla.test","message":"Out for delivery"}
+notification-service  | {"level":"info","service":"notification-service","event":"notification_sent","recipient":"ops@reyla.test","message":"Out for delivery"}
+notification-service  | {"level":"info","service":"notification-service","event":"notification_sent","recipient":"ops@reyla.test","message":"Out for delivery"}
+notification-service  | {"level":"info","service":"notification-service","event":"notification_sent","recipient":"ops@reyla.test","message":"Out for delivery"}
+notification-service  | {"level":"info","service":"notification-service","event":"notification_sent","recipient":"ops@reyla.test","message":"Out for delivery"}
+notification-service  | {"level":"info","service":"notification-service","event":"notification_sent","recipient":"ops@reyla.test","message":"Out for delivery"}
+notification-service  | {"level":"info","service":"notification-service","event":"notification_sent","recipient":"ops@reyla.test","message":"Out for delivery"}
+notification-service  | {"level":"info","service":"notification-service","event":"notification_sent","recipient":"ops@reyla.test","message":"Out for delivery"}
+notification-service  | {"level":"info","service":"notification-service","event":"notification_sent","recipient":"ops@reyla.test","message":"Out for delivery"}
+notification-service  | {"level":"info","service":"notification-service","event":"notification_sent","recipient":"ops@reyla.test","message":"Out for delivery"}
+notification-service  | {"level":"info","service":"notification-service","event":"notification_sent","recipient":"ops@reyla.test","message":"Out for delivery"}
+tracking-service      | {"level":"info","service":"tracking-service","msg":"Listening on port 3002"}
+tracking-service      | {"level":"info","service":"tracking-service","msg":"Listening on port 3002"}
+tracking-service      | {"level":"info","service":"tracking-service","msg":"Listening on port 3002"}

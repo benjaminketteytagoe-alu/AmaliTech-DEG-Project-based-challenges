@@ -1,0 +1,32 @@
+$ date +%T; docker compose stop tracking-service
+22:02:17
+ Container tracking-service Stopped 
+== T+30s  22:02:57
+-- Prometheus:
+ServiceDown  tracking-service  pending
+ServiceNotScraping  tracking-service  pending
+-- Alertmanager:
+== T+80s  22:03:47
+-- Prometheus:
+ServiceDown  tracking-service  firing
+ServiceNotScraping  tracking-service  pending
+-- Alertmanager:
+ServiceDown  tracking-service  active  inhibitedBy=0
+== T+160s  22:05:07
+-- Prometheus:
+ServiceDown  tracking-service  firing
+ServiceNotScraping  tracking-service  firing
+-- Alertmanager:
+ServiceDown  tracking-service  active  inhibitedBy=0
+ServiceNotScraping  tracking-service  suppressed  inhibitedBy=1
+-- amtool inhibited:
+Alertname           Starts At                Summary                                    State       
+ServiceNotScraping  2026-12-05 20:04:46 UTC  Prometheus cannot scrape tracking-service  suppressed  
+-- amtool active:
+Alertname    Starts At                Summary                   State   
+ServiceDown  2026-12-05 20:03:46 UTC  tracking-service is DOWN  active  
+$ docker compose start tracking-service  22:05:08
+ Container tracking-service Started 
+== T+310s  22:07:38
+-- Prometheus:
+-- Alertmanager:

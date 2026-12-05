@@ -1,0 +1,6 @@
+-- amtool inhibited:
+Alertname           Starts At                Summary                                    State       
+ServiceNotScraping  2026-12-05 20:04:46 UTC  Prometheus cannot scrape tracking-service  suppressed  
+-- amtool active:
+Alertname    Starts At                Summary                   State   
+ServiceDown  2026-12-05 20:03:46 UTC  tracking-service is DOWN  active  

@@ -1,0 +1,1 @@
+{"receiver":"oncall-webhook","status":"resolved","alerts":[{"alertname":"ServiceDown","service":"tracking-service","status":"resolved"}]}

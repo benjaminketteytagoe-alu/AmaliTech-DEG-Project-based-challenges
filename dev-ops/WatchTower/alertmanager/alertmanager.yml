@@ -1,0 +1,31 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: team-webhook
+  group_by: [alertname, service]
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 4h
+  routes:
+    - matchers:
+        - severity = "critical"
+      receiver: oncall-webhook
+      group_wait: 0s
+
+receivers:
+  - name: oncall-webhook
+    webhook_configs:
+      - url: http://webhook-sink:8080/critical
+        send_resolved: true
+  - name: team-webhook
+    webhook_configs:
+      - url: http://webhook-sink:8080/warning
+        send_resolved: true
+
+inhibit_rules:
+  - source_matchers:
+      - alertname = "ServiceDown"
+    target_matchers:
+      - alertname = "ServiceNotScraping"
+    equal: [service]

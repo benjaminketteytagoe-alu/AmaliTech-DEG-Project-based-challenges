@@ -179,7 +179,7 @@
         {
           "editorMode": "code",
           "expr": "sum by (status) (rate(http_requests_total{job=\"services\", route!~\"/metrics|/health\"}[1m]))",
-          "legendFormat": "__auto",
+          "legendFormat": "{{service}} {{status}}",
           "range": true,
           "refId": "A"
         }
@@ -427,7 +427,7 @@
               }
             ]
           },
-          "unit": "{{service}}"
+          "unit": "none"
         },
         "overrides": []
       },
@@ -460,7 +460,7 @@
         {
           "editorMode": "code",
           "expr": "up{job=\"services\"}",
-          "legendFormat": "__auto",
+          "legendFormat": "{{service}}",
           "range": true,
           "refId": "A"
         }
@@ -508,7 +508,7 @@
               }
             ]
           },
-          "unit": "{{service}}"
+          "unit": "none"
         },
         "overrides": []
       },
@@ -545,7 +545,7 @@
           },
           "editorMode": "code",
           "expr": "probe_success{job=\"health-probes\"}",
-          "legendFormat": "__auto",
+          "legendFormat": "{{service}}",
           "range": true,
           "refId": "A"
         }

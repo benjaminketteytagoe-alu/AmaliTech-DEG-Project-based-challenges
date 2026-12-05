@@ -89,6 +89,7 @@ services:
       - tracking-service
       - notification-service
       - blackbox-exporter
+      - alertmanager
     networks:
       - watchtower
     logging: *default-logging
@@ -116,6 +117,7 @@ services:
 
   alertmanager:
     image: prom/alertmanager:v0.28.1
+    logging: *default-logging
     container_name: alertmanager
     command:
       - --config.file=/etc/alertmanager/alertmanager.yml
@@ -131,6 +133,7 @@ services:
 
   webhook-sink:
     image: mendhak/http-https-echo:43
+    logging: *default-logging
     container_name: webhook-sink
     environment:
       HTTP_PORT: 8080

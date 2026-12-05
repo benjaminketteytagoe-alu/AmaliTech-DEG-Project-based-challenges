@@ -1,21 +1,68 @@
+name: ${COMPOSE_PROJECT_NAME:-watchtower}
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+    tag: "{{.Name}}"
+
+x-app-healthcheck: &app-healthcheck
+  interval: 15s
+  timeout: 3s
+  retries: 3
+  start_period: 10s
+
 services:
   order-service:
-    build: ./order-service
-    ports:
-      - "3001:3001"
+    build: ./app/order-service
+    container_name: ${ORDER_SERVICE_NAME}
     environment:
-      - PORT=3001
+      PORT: ${ORDER_SERVICE_PORT}
+    ports:
+      - "${ORDER_SERVICE_PORT}:${ORDER_SERVICE_PORT}"
+    healthcheck:
+      <<: *app-healthcheck
+      test: ["CMD-SHELL", "wget -qO- http://localhost:$${PORT}/health || exit 1"]
+    networks:
+      - watchtower
+    logging: *default-logging
+    restart: unless-stopped
 
   tracking-service:
-    build: ./tracking-service
-    ports:
-      - "3002:3002"
+    build: ./app/tracking-service
+    container_name: ${TRACKING_SERVICE_NAME}
     environment:
-      - PORT=3002
+      PORT: ${TRACKING_SERVICE_PORT}
+    ports:
+      - "${TRACKING_SERVICE_PORT}:${TRACKING_SERVICE_PORT}"
+    healthcheck:
+      <<: *app-healthcheck
+      test: ["CMD-SHELL", "wget -qO- http://localhost:$${PORT}/health || exit 1"]
+    networks:
+      - watchtower
+    logging: *default-logging
+    restart: unless-stopped
 
   notification-service:
-    build: ./notification-service
-    ports:
-      - "3003:3003"
+    build: ./app/notification-service
+    container_name: ${NOTIFICATION_SERVICE_NAME}
     environment:
-      - PORT=3003
+      PORT: ${NOTIFICATION_SERVICE_PORT}
+    ports:
+      - "${NOTIFICATION_SERVICE_PORT}:${NOTIFICATION_SERVICE_PORT}"
+    healthcheck:
+      <<: *app-healthcheck
+      test: ["CMD-SHELL", "wget -qO- http://localhost:$${PORT}/health || exit 1"]
+    networks:
+      - watchtower
+    logging: *default-logging
+    restart: unless-stopped
+
+networks:
+  watchtower:
+    driver: bridge
+
+volumes:
+  prometheus-data:
+  grafana-data:

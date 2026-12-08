@@ -18,7 +18,6 @@ This project puts Prometheus, Grafana, Blackbox Exporter and Alertmanager around
 8. [Logs](#logs)
 9. [Bonus: Alertmanager](#bonus-alertmanager)
 10. [Design notes](#design-notes)
-11. [Known issues and next steps](#known-issues-and-next-steps)
 
 ## Architecture
 
